@@ -1,0 +1,316 @@
+/* Sidebar Styles */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--color-card);
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  height: 100vh;
+  position: relative;
+  z-index: 10;
+}
+
+.sidebar.collapsed {
+  width: var(--sidebar-collapsed);
+}
+
+.sidebar-header {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand-logo {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 20px;
+  white-space: nowrap;
+}
+[data-theme='dark'] .brand-logo { color: var(--color-text-primary); }
+
+.brand-logo-icon {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--color-primary);
+  font-size: 20px;
+  background: rgba(15, 52, 96, 0.1);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+[data-theme='dark'] .brand-logo-icon { color: var(--color-text-primary); background: var(--color-border); }
+
+.sidebar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+.sidebar-toggle:hover {
+  color: var(--color-primary);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 0;
+  gap: 4px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--color-text-secondary);
+  gap: 12px;
+  position: relative;
+}
+
+.nav-item:hover {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.nav-item.active {
+  color: var(--color-primary);
+  background-color: rgba(15, 52, 96, 0.05);
+  font-weight: 500;
+}
+[data-theme='dark'] .nav-item.active {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-primary);
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background-color: var(--color-primary);
+  border-radius: 0 4px 4px 0;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+}
+
+.nav-label {
+  white-space: nowrap;
+  font-size: 15px;
+}
+
+/* TopNavbar Styles */
+.top-navbar {
+  height: var(--header-height);
+  background-color: var(--color-card);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  z-index: 5;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-bg);
+  border-radius: var(--radius-full);
+  padding: 8px 16px;
+  gap: 8px;
+  width: 320px;
+  border: 1px solid transparent;
+  transition: var(--transition);
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-primary);
+  background-color: var(--color-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-icon {
+  color: var(--color-text-secondary);
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  color: var(--color-text-primary);
+  outline: none;
+  font-size: 14px;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg);
+  position: relative;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-border);
+  color: var(--color-primary);
+}
+
+.notification-btn .badge-dot {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-bg);
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.user-profile:hover {
+  background-color: var(--color-bg);
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.user-role {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* Splash and Registration Flow specific styles */
+.auth-layout {
+  height: 100vh;
+  width: 100vw;
+  display: flex;
+  background-color: var(--color-primary-dark);
+}
+
+.auth-sidebar {
+  width: 400px;
+  background-color: var(--color-primary);
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(circle at 100% 100%, rgba(255,255,255,0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.auth-content {
+  flex: 1;
+  background-color: var(--color-bg);
+  padding: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-y: auto;
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 600px;
+  background: var(--color-card);
+  padding: 40px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-form-header {
+  margin-bottom: 32px;
+}
+
+.auth-form-header h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.auth-form-header p {
+  color: var(--color-text-secondary);
+}
+
+/* Progress Steps */
+.progress-steps {
+  display: flex;
+  margin-bottom: 40px;
+  gap: 8px;
+}
+
+.step-indicator {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background-color: var(--color-border);
+  transition: var(--transition);
+}
+
+.step-indicator.active {
+  background-color: var(--color-primary);
+}
+.step-indicator.completed {
+  background-color: var(--color-success);
+}
