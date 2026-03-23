@@ -4,8 +4,12 @@ export interface User {
   id: string;
   name: string;
   role: Role;
+  merchantId?: string;
   shopName: string;
   businessCategory: string;
+  paymentStatus?: 'pending' | 'approved';
+  planType?: string;
+  planExpiry?: string;
 }
 
 export interface Product {

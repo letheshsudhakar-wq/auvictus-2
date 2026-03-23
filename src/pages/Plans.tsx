@@ -36,10 +36,25 @@ export const Plans: React.FC = () => {
   const navigate = useNavigate();
   const { setOnboarded } = useAppStore();
   const [selectedPlan, setSelectedPlan] = useState('Gold');
+  const [showQR, setShowQR] = useState(false);
 
   const handleSelectPlan = () => {
+    setShowQR(true);
+  };
+
+  const handlePaymentComplete = () => {
+    setShowQR(false);
+    
+    // Simulate payment capture logic mapping active metrics
+    const expiry = new Date();
+    expiry.setFullYear(expiry.getFullYear() + 1); // 1 Year Renewal Rate
+    
+    localStorage.setItem('auvictas_planType', selectedPlan);
+    localStorage.setItem('auvictas_expiry', expiry.toISOString());
+    localStorage.setItem('auvictas_paymentStatus', 'pending');
+    
     setOnboarded(true);
-    navigate('/dashboard');
+    navigate('/pending');
   };
 
   return (
@@ -106,9 +121,9 @@ export const Plans: React.FC = () => {
               
               <button 
                 className={`btn ${isSelected ? 'btn-primary' : 'btn-outline'}`}
-                style={{ width: '100%', height: '48px', fontSize: '16px' }}
+                style={{ width: '100%', height: '48px', fontSize: '16px', pointerEvents: isSelected ? 'none' : 'auto' }}
               >
-                {isSelected ? 'Continue' : 'Select Plan'}
+                {isSelected ? 'Selected' : 'Select Plan'}
               </button>
             </motion.div>
           );
@@ -116,8 +131,38 @@ export const Plans: React.FC = () => {
       </div>
       
       <div style={{ width: '100%', textAlign: 'center', padding: '40px 20px' }}>
-        <button className="btn btn-primary" onClick={handleSelectPlan} style={{ padding: '12px 40px', fontSize: '16px' }}>Proceed to Dashboard</button>
+        <button className="btn btn-primary" onClick={handleSelectPlan} style={{ padding: '12px 40px', fontSize: '16px' }}>
+          Proceed to Payment Dashboard
+        </button>
       </div>
+
+      {showQR && (
+        <div style={{ position: 'fixed', top: 0, left: 0, width: '100vw', height: '100vh', backgroundColor: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
+          <div className="card" style={{ maxWidth: '400px', width: '90%', textAlign: 'center', padding: '32px' }}>
+            <h2 style={{ marginBottom: '8px' }}>Complete Payment</h2>
+            <p className="text-secondary" style={{ marginBottom: '24px' }}>Scan the UPI QR code below to activate your {selectedPlan} plan</p>
+            
+            <div style={{ background: 'white', padding: '16px', borderRadius: '16px', display: 'inline-block', marginBottom: '24px' }}>
+              <img 
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(`upi://pay?pa=7022160982@kotak811&pn=AuvictasSoftware&am=${PLANS.find(p => p.name === selectedPlan)?.price.replace(',', '')}`)}`} 
+                alt="UPI Payment QR Code" 
+                style={{ width: '250px', height: '250px' }}
+              />
+            </div>
+            
+            <div style={{ fontWeight: 600, fontSize: '18px', color: 'var(--color-primary)', marginBottom: '8px' }}>
+              UPI ID: 7022160982@kotak811
+            </div>
+
+            <button className="btn btn-primary" style={{ width: '100%', marginTop: '16px', height: '48px', fontSize: '16px' }} onClick={handlePaymentComplete}>
+               I have completed the payment
+            </button>
+            <button className="btn btn-ghost" style={{ width: '100%', marginTop: '8px' }} onClick={() => setShowQR(false)}>
+               Cancel
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

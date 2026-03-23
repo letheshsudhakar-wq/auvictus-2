@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { useAppStore } from './store/useAppStore';
 
 import { Sidebar } from './components/Sidebar';
@@ -19,8 +19,25 @@ import { Barcode } from './pages/Barcode';
 import { GSTReports } from './pages/GSTReports';
 import { Customers } from './pages/Customers';
 import { Settings } from './pages/Settings';
+import { PendingApproval } from './pages/PendingApproval';
+import { AdminLogin } from './pages/AdminLogin';
+import { AdminConsole } from './pages/AdminConsole';
 
 const MainLayout = () => {
+  const { user } = useAppStore();
+  const navigate = useNavigate();
+
+  React.useEffect(() => {
+    const status = localStorage.getItem('auvictas_paymentStatus') || user?.paymentStatus;
+    const expiry = localStorage.getItem('auvictas_expiry') || user?.planExpiry;
+
+    if (status === 'pending') {
+      navigate('/pending');
+    } else if (expiry && new Date() > new Date(expiry)) {
+      navigate('/pending');
+    }
+  }, [user, navigate]);
+
   return (
     <div className="app-container">
       <Sidebar />
@@ -44,6 +61,9 @@ function App() {
   return (
     <Router>
       <Routes>
+        <Route path="/admin" element={<AdminLogin />} />
+        <Route path="/admin-console" element={<AdminConsole />} />
+
         {!isOnboarded ? (
           <Route element={<AuthLayout />}>
             <Route path="/" element={<Splash />} />
@@ -64,6 +84,7 @@ function App() {
             <Route path="/gst" element={<GSTReports />} />
             <Route path="/customers" element={<Customers />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/pending" element={<PendingApproval />} />
             {/* Redirect root to dashboard when onboarded */}
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />

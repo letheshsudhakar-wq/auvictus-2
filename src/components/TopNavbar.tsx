@@ -31,8 +31,10 @@ export const TopNavbar: React.FC = () => {
             <UserIcon size={20} />
           </div>
           <div className="user-details">
-            <span className="user-name">{user?.name || 'Owner'}</span>
-            <span className="user-role">{user?.role || 'Admin'}</span>
+            <span className="user-name" style={{ fontWeight: 600 }}>{user?.name || 'Owner'}</span>
+            <span className="user-role" style={{ display: 'inline-flex', alignItems: 'center', backgroundColor: '#e2e8f0', color: '#475569', padding: '2px 6px', borderRadius: '4px', fontSize: '11px', fontWeight: 700, marginTop: '2px' }}>
+              {user?.merchantId || 'MER-XXXX'}
+            </span>
           </div>
         </div>
       </div>

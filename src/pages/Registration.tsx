@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Store, User, Building, Phone, Mail, FileText, CheckCircle2 } from 'lucide-react';
+import { Store, User, Building, Phone, Mail, FileText, CheckCircle2, Lock } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 
 export const Registration: React.FC = () => {
@@ -17,7 +17,8 @@ export const Registration: React.FC = () => {
     fssaiNumber: '',
     panNumber: '',
     phoneNumber: '',
-    emailAddress: ''
+    emailAddress: '',
+    password: ''
   });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -28,9 +29,16 @@ export const Registration: React.FC = () => {
   const handleNext = () => {
     if (step < 3) setStep(step + 1);
     else {
-      // Simulate registration
+      // Save to localStorage for demo auth
+      const generatedMerchantId = `MER-${Math.floor(1000 + Math.random() * 9000)}`;
+      localStorage.setItem('auvictas_merchantId', generatedMerchantId);
+      localStorage.setItem('auvictas_phone', formData.phoneNumber);
+      localStorage.setItem('auvictas_password', formData.password);
+      localStorage.setItem('auvictas_shopName', formData.shopName);
+      
       setUser({
         id: 'user-1',
+        merchantId: generatedMerchantId,
         name: formData.organisationName.split(' ')[0] || 'Owner',
         role: 'Owner',
         shopName: formData.shopName,
@@ -93,25 +101,26 @@ export const Registration: React.FC = () => {
             </div>
           </div>
 
-          {step === 1 && (
+          <form onSubmit={(e) => { e.preventDefault(); handleNext(); }}>
+            {step === 1 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
               <div className="form-group">
-                <label className="form-label">Organisation Name</label>
+                <label className="form-label">Organisation Name <span className="text-danger">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <Building size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
-                  <input type="text" className="form-input" style={{ paddingLeft: '40px' }} name="organisationName" value={formData.organisationName} onChange={handleInputChange} placeholder="Enter your registered company name" />
+                  <input required type="text" className="form-input" style={{ paddingLeft: '40px' }} name="organisationName" value={formData.organisationName} onChange={handleInputChange} placeholder="Enter your registered company name" />
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label">Shop Name</label>
+                <label className="form-label">Shop Name <span className="text-danger">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <Store size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
-                  <input type="text" className="form-input" style={{ paddingLeft: '40px' }} name="shopName" value={formData.shopName} onChange={handleInputChange} placeholder="e.g. Modern Supermart" />
+                  <input required type="text" className="form-input" style={{ paddingLeft: '40px' }} name="shopName" value={formData.shopName} onChange={handleInputChange} placeholder="e.g. Modern Supermart" />
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label">Business Category</label>
-                <select className="form-input" name="businessCategory" value={formData.businessCategory} onChange={handleInputChange}>
+                <label className="form-label">Business Category <span className="text-danger">*</span></label>
+                <select required className="form-input" name="businessCategory" value={formData.businessCategory} onChange={handleInputChange}>
                   <option>Supermarket / Grocery Store</option>
                   <option>Restaurant & Café</option>
                   <option>Pharmacy</option>
@@ -128,15 +137,15 @@ export const Registration: React.FC = () => {
           {step === 2 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
               <div className="form-group">
-                <label className="form-label">GST Number</label>
+                <label className="form-label">GST Number <span className="text-danger">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <FileText size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
-                  <input type="text" className="form-input" style={{ paddingLeft: '40px', textTransform: 'uppercase' }} name="gstNumber" value={formData.gstNumber} onChange={handleInputChange} placeholder="15-char alphanumeric" maxLength={15} />
+                  <input required type="text" className="form-input" style={{ paddingLeft: '40px', textTransform: 'uppercase' }} name="gstNumber" value={formData.gstNumber} onChange={handleInputChange} placeholder="15-char alphanumeric" maxLength={15} />
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label" style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>Upload GST Certificate (PDF)</label>
-                <input type="file" accept=".pdf" className="form-input" style={{ padding: '8px' }} />
+                <label className="form-label" style={{ fontSize: '13px', color: 'var(--color-text-secondary)' }}>Upload GST Certificate (PDF) <span className="text-danger">*</span></label>
+                <input required type="file" accept=".pdf" className="form-input" style={{ padding: '8px' }} />
               </div>
               
               {(formData.businessCategory === 'Restaurant & Café' || formData.businessCategory === 'Bakery & Confectionery') && (
@@ -156,10 +165,10 @@ export const Registration: React.FC = () => {
               )}
 
               <div className="form-group">
-                <label className="form-label">PAN Number</label>
+                <label className="form-label">PAN Number <span className="text-danger">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <FileText size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
-                  <input type="text" className="form-input" style={{ paddingLeft: '40px', textTransform: 'uppercase' }} name="panNumber" value={formData.panNumber} onChange={handleInputChange} placeholder="10-char PAN" maxLength={10} />
+                  <input required type="text" className="form-input" style={{ paddingLeft: '40px', textTransform: 'uppercase' }} name="panNumber" value={formData.panNumber} onChange={handleInputChange} placeholder="10-char PAN" maxLength={10} />
                 </div>
               </div>
             </motion.div>
@@ -168,48 +177,57 @@ export const Registration: React.FC = () => {
           {step === 3 && (
             <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
               <div className="form-group">
-                <label className="form-label">Phone Number</label>
+                <label className="form-label">Phone Number <span className="text-danger">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <span style={{ position: 'absolute', left: '12px', top: '10px', color: 'var(--color-text-primary)', fontWeight: 600 }}>+91</span>
                   <Phone size={18} style={{ position: 'absolute', left: '46px', top: '12px', color: 'var(--color-text-muted)', width: '1px', opacity: 0 }} />
-                  <input type="tel" className="form-input" style={{ paddingLeft: '48px' }} name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} placeholder="10-digit mobile number" maxLength={10} />
+                  <input required type="tel" className="form-input" style={{ paddingLeft: '48px' }} name="phoneNumber" value={formData.phoneNumber} onChange={handleInputChange} placeholder="10-digit mobile number" maxLength={10} minLength={10} />
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label">Email Address</label>
+                <label className="form-label">Email Address <span className="text-danger">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <Mail size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
-                  <input type="email" className="form-input" style={{ paddingLeft: '40px' }} name="emailAddress" value={formData.emailAddress} onChange={handleInputChange} placeholder="owner@business.com" />
+                  <input required type="email" className="form-input" style={{ paddingLeft: '40px' }} name="emailAddress" value={formData.emailAddress} onChange={handleInputChange} placeholder="owner@business.com" />
                 </div>
               </div>
               <div className="form-group">
-                <label className="form-label">App Store Name / Alias</label>
+                <label className="form-label">App Store Name / Alias <span className="text-danger">*</span></label>
                 <div style={{ position: 'relative' }}>
                   <User size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
-                  <input type="text" className="form-input" style={{ paddingLeft: '40px' }} name="appStoreName" value={formData.appStoreName} onChange={handleInputChange} placeholder="Unique identifier (e.g. modern-mart)" />
+                  <input required type="text" className="form-input" style={{ paddingLeft: '40px' }} name="appStoreName" value={formData.appStoreName} onChange={handleInputChange} placeholder="Unique identifier (e.g. modern-mart)" />
+                </div>
+              </div>
+              <div className="form-group" style={{ marginTop: '16px' }}>
+                <label className="form-label">Set Admin Password <span className="text-danger">*</span></label>
+                <div style={{ position: 'relative' }}>
+                  <Lock size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
+                  <input required type="password" className="form-input" style={{ paddingLeft: '40px' }} name="password" value={formData.password} onChange={handleInputChange} placeholder="Create a secure password" />
                 </div>
               </div>
             </motion.div>
           )}
 
-          <div style={{ display: 'flex', gap: '16px', marginTop: '40px' }}>
-            {step > 1 && (
+            <div style={{ display: 'flex', gap: '16px', marginTop: '40px' }}>
+              {step > 1 && (
+                <button 
+                  type="button"
+                  className="btn btn-outline" 
+                  style={{ flex: 1, height: '48px' }}
+                  onClick={() => setStep(step - 1)}
+                >
+                  Back
+                </button>
+              )}
               <button 
-                className="btn btn-outline" 
-                style={{ flex: 1, height: '48px' }}
-                onClick={() => setStep(step - 1)}
+                type="submit"
+                className="btn btn-primary" 
+                style={{ flex: 2, height: '48px', fontSize: '16px' }}
               >
-                Back
+                {step === 3 ? 'Complete Registration' : 'Continue'}
               </button>
-            )}
-            <button 
-              className="btn btn-primary" 
-              style={{ flex: 2, height: '48px', fontSize: '16px' }}
-              onClick={handleNext}
-            >
-              {step === 3 ? 'Complete Registration' : 'Continue'}
-            </button>
-          </div>
+            </div>
+          </form>
 
         </motion.div>
       </div>

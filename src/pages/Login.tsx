@@ -20,16 +20,40 @@ export const Login: React.FC = () => {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (formData.username && formData.password) {
-      // Mock login check
-      setUser({
-        id: 'user-auth',
-        name: 'Store Manager',
-        role: 'Owner',
-        shopName: 'Auvictas Mart',
-        businessCategory: 'Supermarket / Grocery Store'
-      });
-      setOnboarded(true);
-      navigate('/dashboard');
+      const savedPhone = localStorage.getItem('auvictas_phone') || 'admin';
+      const savedPass = localStorage.getItem('auvictas_password') || 'admin';
+      const savedShopName = localStorage.getItem('auvictas_shopName') || 'Auvictas Mart';
+
+      if ((formData.username === savedPhone || formData.username === 'admin') && 
+          (formData.password === savedPass || formData.password === 'admin')) {
+        
+        const savedPlan = localStorage.getItem('auvictas_planType') || 'Gold';
+        const savedExpiry = localStorage.getItem('auvictas_expiry');
+        const savedPaymentStatus = localStorage.getItem('auvictas_paymentStatus') || 'approved';
+        const savedMerchantId = localStorage.getItem('auvictas_merchantId') || 'MER-0000';
+
+        setUser({
+          id: 'user-auth',
+          name: 'Store Manager',
+          merchantId: savedMerchantId,
+          role: 'Owner',
+          shopName: savedShopName,
+          businessCategory: 'Supermarket / Grocery Store',
+          paymentStatus: savedPaymentStatus as any,
+          planType: savedPlan,
+          planExpiry: savedExpiry || undefined
+        });
+        
+        setOnboarded(true);
+        
+        if (savedPaymentStatus === 'pending' || (savedExpiry && new Date() > new Date(savedExpiry))) {
+           navigate('/pending');
+        } else {
+           navigate('/dashboard');
+        }
+      } else {
+        alert('Invalid credentials. Please ensure they match what you registered with.');
+      }
     }
   };
 
