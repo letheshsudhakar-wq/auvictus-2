@@ -23,6 +23,7 @@ export const Login: React.FC = () => {
       const savedPhone = localStorage.getItem('auvictas_phone') || 'admin';
       const savedPass = localStorage.getItem('auvictas_password') || 'admin';
       const savedShopName = localStorage.getItem('auvictas_shopName') || 'Auvictas Mart';
+      const savedShopAddress = localStorage.getItem('auvictas_shopAddress') || '123 Market Street, City';
 
       if ((formData.username === savedPhone || formData.username === 'admin') && 
           (formData.password === savedPass || formData.password === 'admin')) {
@@ -38,6 +39,7 @@ export const Login: React.FC = () => {
           merchantId: savedMerchantId,
           role: 'Owner',
           shopName: savedShopName,
+          shopAddress: savedShopAddress,
           businessCategory: 'Supermarket / Grocery Store',
           paymentStatus: savedPaymentStatus as any,
           planType: savedPlan,

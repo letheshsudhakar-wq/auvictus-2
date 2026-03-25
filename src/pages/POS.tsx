@@ -135,6 +135,13 @@ export const POS: React.FC = () => {
     const nameSize = printName.length > 15 ? 12 : 16;
     printCenter(printName, y, nameSize, true);
     
+    y += 5;
+
+    // Render Address centrally below name
+    const printAddress = user?.shopAddress || "123 Market Street, City";
+    const addressSize = printAddress.length > 30 ? 8 : 9;
+    printCenter(printAddress, y, addressSize, false);
+
     y += 6;
     printCenter("******************************", y, 12);
     y += 8;

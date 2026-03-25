@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Store, User, Building, Phone, Mail, FileText, CheckCircle2, Lock } from 'lucide-react';
+import { Store, User, Building, Phone, Mail, FileText, CheckCircle2, Lock, MapPin } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 
 export const Registration: React.FC = () => {
@@ -11,6 +11,7 @@ export const Registration: React.FC = () => {
   const [formData, setFormData] = useState({
     organisationName: '',
     shopName: '',
+    shopAddress: '',
     businessCategory: 'Supermarket / Grocery Store',
     appStoreName: '',
     gstNumber: '',
@@ -35,6 +36,7 @@ export const Registration: React.FC = () => {
       localStorage.setItem('auvictas_phone', formData.phoneNumber);
       localStorage.setItem('auvictas_password', formData.password);
       localStorage.setItem('auvictas_shopName', formData.shopName);
+      localStorage.setItem('auvictas_shopAddress', formData.shopAddress);
       
       setUser({
         id: 'user-1',
@@ -42,6 +44,7 @@ export const Registration: React.FC = () => {
         name: formData.organisationName.split(' ')[0] || 'Owner',
         role: 'Owner',
         shopName: formData.shopName,
+        shopAddress: formData.shopAddress,
         businessCategory: formData.businessCategory
       });
       navigate('/plans');
@@ -116,6 +119,13 @@ export const Registration: React.FC = () => {
                 <div style={{ position: 'relative' }}>
                   <Store size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
                   <input required type="text" className="form-input" style={{ paddingLeft: '40px' }} name="shopName" value={formData.shopName} onChange={handleInputChange} placeholder="e.g. Modern Supermart" />
+                </div>
+              </div>
+              <div className="form-group">
+                <label className="form-label">Shop Address <span className="text-danger">*</span></label>
+                <div style={{ position: 'relative' }}>
+                  <MapPin size={18} style={{ position: 'absolute', left: '12px', top: '12px', color: 'var(--color-text-muted)' }} />
+                  <input required type="text" className="form-input" style={{ paddingLeft: '40px' }} name="shopAddress" value={formData.shopAddress} onChange={handleInputChange} placeholder="e.g. 123 Main Street, City" />
                 </div>
               </div>
               <div className="form-group">

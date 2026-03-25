@@ -6,6 +6,7 @@ export interface User {
   role: Role;
   merchantId?: string;
   shopName: string;
+  shopAddress?: string;
   businessCategory: string;
   paymentStatus?: 'pending' | 'approved';
   planType?: string;
