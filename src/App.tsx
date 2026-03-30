@@ -1,6 +1,9 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { useAppStore } from './store/useAppStore';
+import { useInventoryStore } from './store/useInventoryStore';
+import { useCustomerStore } from './store/useCustomerStore';
+import { useFinanceStore } from './store/useFinanceStore';
 
 import { Sidebar } from './components/Sidebar';
 import { TopNavbar } from './components/TopNavbar';
@@ -26,6 +29,15 @@ import { AdminConsole } from './pages/AdminConsole';
 const MainLayout = () => {
   const { user } = useAppStore();
   const navigate = useNavigate();
+  const { initInventory } = useInventoryStore();
+  const { initCustomers } = useCustomerStore();
+  const { initFinance } = useFinanceStore();
+
+  React.useEffect(() => {
+    initInventory();
+    initCustomers();
+    initFinance();
+  }, [initInventory, initCustomers, initFinance]);
 
   React.useEffect(() => {
     const status = localStorage.getItem('auvictas_paymentStatus') || user?.paymentStatus;

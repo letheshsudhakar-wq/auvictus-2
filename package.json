@@ -12,6 +12,7 @@
   "dependencies": {
     "@supabase/supabase-js": "^2.100.0",
     "date-fns": "^4.1.0",
+    "firebase": "^12.11.0",
     "framer-motion": "^12.38.0",
     "jspdf": "^4.2.1",
     "jspdf-autotable": "^5.0.7",

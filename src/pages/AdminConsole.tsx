@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Shield, Eye, CheckCircle, XCircle, FileText, Download, Building, Phone, Search } from 'lucide-react';
+import { Shield, CheckCircle, XCircle, FileText, Building, Phone, Search } from 'lucide-react';
 
 export const AdminConsole: React.FC = () => {
   const navigate = useNavigate();

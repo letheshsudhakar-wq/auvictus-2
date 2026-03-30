@@ -1,30 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ShieldAlert, Unlock, Zap, RefreshCcw, PhoneCall } from 'lucide-react';
+import { ShieldAlert, RefreshCcw, PhoneCall } from 'lucide-react';
 import { useAppStore } from '../store/useAppStore';
 
 export const PendingApproval: React.FC = () => {
   const navigate = useNavigate();
-  const { user, setUser } = useAppStore();
-  const [dots, setDots] = useState('');
-
-  useEffect(() => {
-    // Basic loading animation
-    const interval = setInterval(() => {
-      setDots(prev => prev.length >= 3 ? '' : prev + '.');
-    }, 500);
-    return () => clearInterval(interval);
-  }, []);
-
-  const handleSimulateApproval = () => {
-    if (user) {
-      setUser({ ...user, paymentStatus: 'approved' });
-      // In a real app, this happens via webhook or backend polling. 
-      // We navigate them directly after state update:
-      localStorage.setItem('auvictas_paymentStatus', 'approved');
-      navigate('/dashboard');
-    }
-  };
+  const { user } = useAppStore();
 
   const isRenewal = user?.paymentStatus === 'approved' && user?.planExpiry && new Date() > new Date(user.planExpiry);
 
@@ -55,7 +36,7 @@ export const PendingApproval: React.FC = () => {
         </div>
         <h1 style={{ marginBottom: '16px' }}>Verification Pending</h1>
         <p className="text-secondary" style={{ fontSize: '18px', marginBottom: '32px' }}>
-          We have successfully received your payment payload. Our administration team manually reviews accounts for security. Please wait while we verify your business compliance{dots}
+          We have successfully received your payment payload. Our administration team manually reviews accounts for security. Please wait while we verify your business compliance...
         </p>
 
         <div style={{ padding: '16px', background: 'rgba(0,0,0,0.03)', borderRadius: '12px', marginBottom: '24px' }}>
